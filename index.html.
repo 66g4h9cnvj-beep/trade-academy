@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRADE ACADEMY GOLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#eee;font:16px Arial,sans-serif}
+header{padding:24px 16px;background:#15130e;border-bottom:1px solid #80652d}
+h1,h2,h3{color:#e2bd65}
+header p,.muted{color:#aaa}
+nav{display:flex;gap:7px;overflow:auto;padding:12px}
+button{background:#d6b45e;color:#17130a;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap}
+nav button.active{background:#fff0bd}
+main{max-width:850px;margin:auto;padding:14px}
+section{display:none}
+section.active{display:block}
+.card{background:#171717;border:1px solid #393020;border-radius:14px;padding:17px;margin:12px 0}
+.lesson{display:block;width:100%;text-align:left;background:#1b1b1b;color:#eee;border:1px solid #554323;margin:8px 0}
+.lesson small{display:block;color:#aaa;margin-top:5px}
+.progress{height:8px;background:#333;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:#e2bd65}
+input,textarea,select{width:100%;padding:12px;background:#101010;color:white;border:1px solid #554323;border-radius:8px;margin:6px 0}
+textarea{min-height:110px}
+.answer{display:block;margin:10px 0;padding:10px;background:#222;border-radius:8px}
+.gold{color:#e2bd65}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="gold">PERSONAL TRADING EDUCATION</div>
+<h1>TRADE ACADEMY</h1>
+<p>GOLD EDITION · Обучение с нуля · 20 минут в день</p>
+</header>
+
+<nav>
+<button class="active" onclick="page('home',this)">Главная</button>
+<button onclick="page('lessons',this)">Уроки</button>
+<button onclick="page('practice',this)">Практика</button>
+<button onclick="page('notes',this)">Конспект</button>
+<button onclick="page('journal',this)">Дневник</button>
+<button onclick="page('test',this)">Тест</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<div class="card">
+<h2>Добро пожаловать в академию!</h2>
+<p>Здесь ты научишься читать график, понимать свечи, видеть рыночную структуру и составлять сценарии движения цены.</p>
+<h3>Твой прогресс</h3>
+<div class="progress"><div id="bar"></div></div>
+<p id="progress">0 из 12 уроков завершено</p>
+<button onclick="page('lessons')">Начать обучение</button>
+</div>
+<div class="card">
+<h3>Наша главная задача</h3>
+<p>Научиться понимать, почему цена движется и какие сценарии возможны дальше.</p>
+<p class="gold">Мы не угадываем следующую свечу — мы анализируем вероятности.</p>
+</div>
+<div class="card">
+<h3>Правила академии</h3>
+<ul>
+<li>Не торопиться.</li>
+<li>Не пытаться отыгрывать убытки.</li>
+<li>Не использовать мартингейл.</li>
+<li>Практиковаться на истории и демо.</li>
+<li>Не считать прогноз гарантией.</li>
+</ul>
+</div>
+</section>
+
+<section id="lessons">
+<h2>Учебная программа</h2>
+<div id="lessonList"></div>
+</section>
+
+<section id="lesson">
+<div class="card">
+<button onclick="page('lessons')">← Назад</button>
+<h2 id="lessonTitle"></h2>
+<div id="lessonText"></div>
+<br>
+<button id="doneButton" onclick="completeLesson()">Отметить урок пройденным</button>
+</div>
+</section>
+
+<section id="practice">
+<h2>Практика анализа</h2>
+<div class="card">
+<h3>Как читать свечу?</h3>
+<p>У свечи есть четыре цены:</p>
+<ul>
+<li>Open — цена открытия.</li>
+<li>High — максимальная цена.</li>
+<li>Low — минимальная цена.</li>
+<li>Close — цена закрытия.</li>
+</ul>
+<p>Тело показывает расстояние между открытием и закрытием. Тени показывают максимумы и минимумы периода.</p>
+</div>
+<div class="card">
+<h3>Разбор следующей свечи</h3>
+<p>Цена растёт и подходит к сопротивлению. Появляется свеча с длинной верхней тенью.</p>
+<p>Что это может означать?</p>
+<label class="answer"><input type="radio" name="p" value="a"> Рост гарантирован.</label>
+<label class="answer"><input type="radio" name="p" value="b"> Возможное отвержение высоких цен, нужно подтверждение.</label>
+<label class="answer"><input type="radio" name="p" value="c"> Нужно немедленно входить.</label>
+<button onclick="practiceCheck()">Проверить</button>
+<p id="practiceResult"></p>
+</div>
+<div class="card">
+<h3>Алгоритм анализа</h3>
+<ol>
+<li>Определи направление рынка.</li>
+<li>Найди ближайшие уровни.</li>
+<li>Посмотри на последние свечи.</li>
+<li>Сформулируй сценарий роста.</li>
+<li>Сформулируй сценарий снижения.</li>
+<li>Определи, что отменит каждый сценарий.</li>
+</ol>
+</div>
+</section>
+
+<section id="notes">
+<h2>Мой конспект</h2>
+<div class="card">
+<p class="muted">Записывай важные определения и свои выводы. Они сохраняются на устройстве.</p>
+<textarea id="notesText" placeholder="Мои заметки..."></textarea>
+<button onclick="saveNotes()">Сохранить</button>
+<p id="notesStatus"></p>
+</div>
+</section>
+
+<section id="journal">
+<h2>Учебный дневник</h2>
+<div class="card">
+<input id="market" placeholder="Актив, например EUR/USD">
+<select id="timeframe">
+<option>1 минута</option><option>5 минут</option><option>15 минут</option><option>1 час</option><option>4 часа</option><option>1 день</option>
+</select>
+<textarea id="observation" placeholder="Что я увидел на графике?"></textarea>
+<textarea id="scenario" placeholder="Какой сценарий я рассматриваю?"></textarea>
+<textarea id="conclusion" placeholder="Что произошло и чему я научился?"></textarea>
+<button onclick="addEntry()">Сохранить запись</button>
+</div>
+<div id="entries"></div>
+</section>
+
+<section id="test">
+<h2>Проверка знаний</h2>
+<div class="card">
+<p>1. Что показывает зелёная свеча?</p>
+<label class="answer"><input type="radio" name="q1" value="a"> Закрытие выше открытия.</label>
+<label class="answer"><input type="radio" name="q1" value="b"> Следующая свеча будет зелёной.</label>
+
+<p>2. Что такое восходящий тренд?</p>
+<label class="answer"><input type="radio" name="q2" value="a"> Повышающиеся максимумы и минимумы.</label>
+<label class="answer"><input type="radio" name="q2" value="b"> Три зелёные свечи.</label>
+
+<p>3. Что лучше делать без подтверждения у уровня?</p>
+<label class="answer"><input type="radio" name="q3" value="a"> Входить немедленно.</label>
+<label class="answer"><input type="radio" name="q3" value="b"> Ждать или пропустить ситуацию.</label>
+
+<p>4. Что показывает RSI?</p>
+<label class="answer"><input type="radio" name="q4" value="a"> Относительную силу недавнего движения.</label>
+<label class="answer"><input type="radio" name="q4" value="b"> Точную цену следующей свечи.</label>
+
+<p>5. Почему опасен мартингейл?</p>
+<label class="answer"><input type="radio" name="q5" value="a"> Он гарантирует прибыль.</label>
+<label class="answer"><input type="radio" name="q5" value="b"> Ставки быстро растут после убытков.</label>
+
+<button onclick="checkTest()">Проверить результат</button>
+<h3 id="testResult"></h3>
+</div>
+</section>
+</main>
+
+<script>
+const lessons=[
+["Основы трейдинга","Рынок — это место, где участники покупают и продают активы. Цена меняется из-за взаимодействия спроса и предложения. Когда агрессивные покупатели готовы платить всё выше, цена может расти. Когда сильнее давление продавцов, цена может снижаться. Трейдер не знает будущего, а работает со сценариями и вероятностями. Изучи понятия: цена, ликвидность, волатильность, таймфрейм."],
+["Японские свечи","Свеча показывает движение цены за определённый период. Open — открытие, High — максимум, Low — минимум, Close — закрытие. Тело показывает разницу между открытием и закрытием. Тени показывают крайние цены. Большое тело говорит о сильном движении за период. Длинная верхняя тень может показывать, что высокие цены не удержались. Но одна свеча не гарантирует дальнейшее движение."],
+["Структура рынка","Восходящий тренд формируется повышающимися максимумами и минимумами. Нисходящий — понижающимися максимумами и минимумами. Диапазон возникает, когда цена колеблется между границами. Пробой предыдущего максимума или минимума может сигнализировать об изменении структуры, но важно дождаться подтверждения."],
+["Поддержка и сопротивление","Поддержка — область, где цена раньше встречала спрос. Сопротивление — область, где рост встречал предложение. Это зоны, а не идеальные линии. Отмечай области нескольких реакций цены. После пробоя уровень иногда меняет роль: сопротивление становится поддержкой или наоборот. Но пробой может оказаться ложным."],
+["Свечные модели","Поглощение — свеча, тело которой перекрывает тело предыдущей. Пин-бар — свеча с длинной тенью и небольшим телом. Доджи — свеча, у которой открытие и закрытие близки. Эти модели помогают формировать гипотезы. Их значение зависит от места появления, тренда и уровней. Ищи подтверждение."],
+["Индикаторы","EMA — скользящая средняя, помогающая видеть направление средней цены. RSI оценивает относительную силу недавнего движения. MACD помогает оценивать импульс. Bollinger Bands показывают диапазон относительно средней. ATR оценивает волатильность, а не направление. Индикаторы основаны на прошлых данных и не знают будущего."],
+["Ликвидность и ложные пробои","Ликвидность — доступные заявки на покупку и продажу. За заметными максимумами и минимумами могут находиться стоп-приказы. Цена иногда выходит за уровень и возвращается обратно — это может быть ложный пробой. Проверяй закрытие свечи, удержание уровня и последующее движение."],
+["Новости и фундаментальный анализ","На рынок влияют процентные ставки, инфляция, экономические данные, отчётность компаний и важные события. Цена реагирует не только на новость, но и на отличие результата от ожиданий. Во время важных публикаций волатильность может резко увеличиться. Не торопись принимать решения по одному заголовку."],
+["Стратегия и сценарии","Стратегия — набор заранее определённых правил. Определи рыночный контекст, важную зону, условие сценария, подтверждение и точку отмены идеи. Хороший план содержит два варианта развития событий. Также в стратегии должны быть ситуации, когда лучше ничего не делать."],
+["CALL, PUT, экспирация и OTC","CALL обычно означает контракт на рост к моменту экспирации, PUT — на снижение. Экспирация — момент определения результата. OTC — внебиржевой режим, условия и котировки которого могут отличаться от обычного рынка. Это не то же самое, что покупка актива на спотовом рынке. Изучай правила и риски платформы."],
+["Риск-менеджмент","Риск-менеджмент ограничивает возможные потери. Просадка — снижение счёта от предыдущего максимума. Серия убытков возможна даже при хорошей системе. Мартингейл опасен: увеличение ставки после проигрыша быстро наращивает риск. Не пытайся отыгрываться, не занимай деньги и не используй кредитные средства."],
+["Психология и дневник","Страх упустить движение, жадность и желание отыграться ухудшают решения. Записывай контекст, свой сценарий, подтверждение, отмену идеи и результат наблюдения. Оценивай качество анализа, а не только итог. Если устал или злишься — сделай перерыв."]
+];
+
+let completed=JSON.parse(localStorage.getItem("ta_done")||"[]");
+let current=0;
+
+function page(id,button){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
+}
+function renderLessons(){
+ document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>
+ `<button class="lesson" onclick="openLesson(${i})">${completed.includes(i)?"✓ ":""}Урок ${i+1}: ${l[0]}<small>${completed.includes(i)?"Пройдено":"Открыть урок"}</small></button>`
+ ).join("");
+ updateProgress();
+}
+function updateProgress(){
+ let n=completed.length;
+ document.getElementById("bar").style.width=(n/12*100)+"%";
+ document.getElementById("progress").textContent=n+" из 12 уроков завершено";
+}
+function openLesson(i){
+ current=i;
+ document.getElementById("lessonTitle").textContent="Урок "+(i+1)+": "+lessons[i][0];
+ document.getElementById("lessonText").innerHTML="<p>"+lessons[i][1]+"</p><h3>Задание</h3><p>Открой график в учебном режиме, найди пример из урока и запиши свои наблюдения в дневник.</p>";
+ document.getElementById("doneButton").textContent=completed.includes(i)?"Урок уже пройден ✓":"Отметить урок пройденным";
+ page("lesson");
+}
+function completeLesson(){
+ if(!completed.includes(current))completed.push(current);
+ localStorage.setItem("ta_done",JSON.stringify(completed));
+ renderLessons();
+ document.getElementById("doneButton").textContent="Урок пройден ✓";
+}
+function practiceCheck(){
+ let a=document.querySelector('input[name="p"]:checked');
+ document.getElementById("practiceResult").textContent=!a?"Выбери ответ.":a.value==="b"?"Верно! Тень может указывать на отвержение цены, но важно подтверждение.":"Не совсем. Одна свеча не гарантирует направление следующей.";
+}
+function saveNotes(){
+ localStorage.setItem("ta_notes",document.getElementById("notesText").value);
+ document.getElementById("notesStatus").textContent="Сохранено ✓";
+}
+function addEntry(){
+ let entry={date:new Date().toLocaleString("ru-RU"),market:market.value,time:timeframe.value,observation:observation.value,scenario:scenario.value,conclusion:conclusion.value};
+ if(!entry.observation&&!entry.scenario&&!entry.conclusion){alert("Добавь наблюдение.");return}
+ let arr=JSON.parse(localStorage.getItem("ta_entries")||"[]");
+ arr.unshift(entry);
+ localStorage.setItem("ta_entries",JSON.stringify(arr));
+ observation.value="";scenario.value="";conclusion.value="";
+ renderEntries();
+}
+function renderEntries(){
+ let arr=JSON.parse(localStorage.getItem("ta_entries")||"[]");
+ document.getElementById("entries").innerHTML=arr.map(e=>`<div class="card"><small>${e.date} · ${e.market} · ${e.time}</small><p><b>Наблюдение:</b> ${e.observation}</p><p><b>Сценарий:</b> ${e.scenario}</p><p><b>Вывод:</b> ${e.conclusion}</p></div>`).join("");
+}
+function checkTest(){
+ let answers={q1:"a",q2:"a",q3:"b",q4:"a",q5:"b"},score=0;
+ Object.keys(answers).forEach(q=>{let a=document.querySelector('input[name="'+q+'"]:checked');if(a&&a.value===answers[q])score++});
+ document.getElementById("testResult").textContent="Результат: "+score+" из 5. "+(score===5?"Отлично!":"Повтори уроки и попробуй снова.");
+}
+document.getElementById("notesText").value=localStorage.getItem("ta_notes")||"";
+renderLessons();
+renderEntries();
+</script>
+</body>
+</html>
